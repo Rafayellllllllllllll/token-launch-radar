@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Book — token launch radar</title>
+<link rel="stylesheet" href="app.css">
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">Sealed snapshot radar</p>
+      <h1>Early Book</h1>
+      <p class="lede">Protocols that still record no token, ranked by what a launch would be worth if the record stayed as it is. This is not a forecast of whether or when a token is issued.</p>
+    </div>
+    <dl class="kpis" id="kpis"></dl>
+  </header>
+
+  <section class="method" id="method">
+    <h2>How implied value is built</h2>
+    <p id="method-text">Implied value comes from the snapshot’s own TVL, 7-day change, listing age, chain set, and the mcap/TVL multiples of protocols in the same category that already record a token. Wrapper, CEX, LST and exchange-branded no-token records are set aside and are not ranked as launches.</p>
+  </section>
+
+  <section class="controls" aria-label="Filters">
+    <div class="presets" role="group" aria-label="Filter presets">
+      <button type="button" id="btn-preset-all" class="preset on" data-preset="all">All candidates</button>
+      <button type="button" id="btn-preset-watch" class="preset" data-preset="watch">Watchlist only</button>
+      <button type="button" id="btn-preset-early" class="preset" data-preset="early">Early, below $50M</button>
+      <button type="button" id="btn-preset-core" class="preset" data-preset="core">Core book (hide off-list)</button>
+      <button type="button" id="btn-preset-rising" class="preset" data-preset="rising">Rising 7d</button>
+      <button type="button" id="btn-preset-rwa" class="preset" data-preset="rwa">RWA book</button>
+      <button type="button" id="btn-preset-curators" class="preset" data-preset="curators">Risk curators</button>
+    </div>
+    <div class="filters">
+      <label>Search <input id="q" type="search" placeholder="Name or slug" autocomplete="off"></label>
+      <label>Cohort
+        <select id="cohort">
+          <option value="">Any</option>
+          <option value="watchlist">Watchlist</option>
+          <option value="early">Early (below floor)</option>
+          <option value="unlisted">Off watchlist</option>
+        </select>
+      </label>
+      <label>Category <select id="category"><option value="">Any</option></select></label>
+      <label>Chain <select id="chain"><option value="">Any</option></select></label>
+      <label>7-day TVL
+        <select id="growth">
+          <option value="">Any</option>
+          <option value="up">Rising</option>
+          <option value="down">Falling</option>
+          <option value="flat">Flat (±1%)</option>
+        </select>
+      </label>
+      <label>Age
+        <select id="age">
+          <option value="">Any</option>
+          <option value="new">&lt; 90 days</option>
+          <option value="yr">90 days–1 year</option>
+          <option value="old">&gt; 1 year</option>
+          <option value="na">Unlisted date</option>
+        </select>
+      </label>
+      <label>TVL
+        <select id="tvl">
+          <option value="">Any</option>
+          <option value="s">$5–20M</option>
+          <option value="m">$20–50M</option>
+          <option value="l">$50–200M</option>
+          <option value="xl">$200M+</option>
+        </select>
+      </label>
+      <button type="button" id="btn-reset">Reset filters</button>
+    </div>
+    <p class="filter-banner" id="filter-banner" hidden></p>
+  </section>
+
+  <main class="stage">
+    <section class="board-wrap" aria-label="Ranked board">
+      <div class="board-head">
+        <h2>The board</h2>
+        <p id="board-count"></p>
+      </div>
+      <div class="table-scroll">
+        <table class="board" id="board">
+          <thead>
+            <tr>
+              <th data-sort="rank">Rank</th>
+              <th data-sort="name">Protocol</th>
+              <th data-sort="cohort">Cohort</th>
+              <th data-sort="category">Category</th>
+              <th data-sort="tvl_usd" class="num">TVL</th>
+              <th data-sort="change_7d" class="num">7d</th>
+              <th data-sort="age_days" class="num">Age</th>
+              <th data-sort="implied_value_usd" class="num">Implied value</th>
+              <th data-sort="multiple" class="num">Multiple</th>
+            </tr>
+          </thead>
+          <tbody id="board-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <aside class="detail" id="detail" aria-label="Protocol detail">
+      <p class="detail-empty" id="detail-empty">Select a protocol to open its value breakdown, comparable tokens, and farm plan.</p>
+      <div id="detail-body" hidden></div>
+    </aside>
+  </main>
+
+  <section class="aside-lists">
+    <details id="excluded-panel">
+      <summary>Set aside — not ranked as launches (<span id="excluded-count">0</span>)</summary>
+      <p class="hint">These records show no token on DefiLlama but are CEX, bridge, LST, wrapped, versioned, or exchange-branded products of tokens that already trade. They are listed for separation, not as farm targets.</p>
+      <div class="table-scroll"><table class="mini" id="excluded-table"></table></div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p>Early Book is an entry for make.fun’s “Build the best token launch radar” bounty. The snapshot is sealed; the board does not fetch the network. A protocol on this book may still have a token its DefiLlama record does not carry.</p>
+  </footer>
+  <script src="zboard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
